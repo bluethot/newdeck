@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eFarmerID: Empowering Nigerian Farmers Through Digital Identity</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-green: #28a745;
+            --secondary-green: #218838;
+            --light-green: #d4edda;
+            --dark-green: #1e7e34;
+            --accent-yellow: #ffc107;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .navbar-brand {
+            padding: 0;
+        }
+        
+        .navbar-logo {
+            height: 60px;
+            width: auto;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0 100px;
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            margin-bottom: 50px;
+        }
+        
+        .value-card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .pillar-card {
+            border-left: 4px solid var(--primary-green);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .pillar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .kpi-card {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .kpi-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .partner-logo {
+            height: 60px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        
+        .partner-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+        
+        .roadmap-timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .roadmap-timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--primary-green);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-container {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: white;
+            border: 4px solid var(--primary-green);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .left {
+            left: 0;
+        }
+        
+        .right {
+            left: 50%;
+        }
+        
+        .left::after {
+            right: -12px;
+        }
+        
+        .right::after {
+            left: -12px;
+        }
+        
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: white;
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        @media screen and (max-width: 768px) {
+            .roadmap-timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-container {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-container::after {
+                left: 18px;
+            }
+            
+            .right {
+                left: 0%;
+            }
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-section::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .cta-section::after {
+            content: "";
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .floating-img {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <span class="d-flex align-items-center">
+                    <i class="bi bi-tree-fill text-success me-2 fs-3"></i>
+                    <span class="fs-4">eFarmerID</span>
+                </span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#challenge">Challenge</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#solution">Solution</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#value">Value</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#impact">Impact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#roadmap">Roadmap</a>
+                    </li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a class="btn btn-success" href="#cta">Join Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <h1 class="display-4 fw-bold mb-4">eFarmerID: Empowering Nigerian Farmers Through Digital Identity</h1>
+                    <p class="lead mb-5">Unlocking Agricultural Value with a Verified Digital Ecosystem</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="#value" class="btn btn-success btn-lg px-4 py-3">
+                            <i class="bi bi-graph-up-arrow me-2"></i> Explore Value Proposition
+                        </a>
+                        <a href="#cta" class="btn btn-outline-light btn-lg px-4 py-3">
+                            <i class="bi bi-person-plus-fill me-2"></i> Join the Movement
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Challenge Section -->
+    <section id="challenge" class="section-padding bg-light">
+        <div class="container">
+            <div class="row justify-content-center section-title">
+                <div class="col-lg-8 text-center">
+                    <span class="badge bg-success bg-opacity-10 text-success mb-3">The Problem</span>
+                    <h2 class="mb-3">A Fragmented Agricultural Ecosystem</h2>
+                    <p class="lead text-muted">Understanding the systemic challenges facing Nigerian farmers</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="value-card p-4 text-center h-100">
+                        <div class="bg-danger bg-opacity-10 p-3 rounded-circle d-inline-flex mb-4">
+                            <i class="bi bi-eye-slash text-danger fs-2"></i>
+                        </div>
+                        <h4>Limited Visibility</h4>
+                        <p class="text-muted">No centralized data on farmers, hindering effective policy-making and service delivery.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="value-card p-4 text-center h-100">
+                        <div class="bg-warning bg-opacity-10 p-3 rounded-circle d-inline-flex mb-4">
+                            <i class="bi bi-shuffle text-warning fs-2"></i>
+                        </div>
+                        <h4>Inefficient Subsidy Distribution</h4>
+                        <p class="text-muted">Legacy systems plagued by leakages, high administrative costs, and lack of transparency.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="value-card p-4 text-center h-100">
+                        <div class="bg-info bg-opacity-10 p-3 rounded-circle d-inline-flex mb-4">
+                            <i class="bi bi-bank text-info fs-2"></i>
+                        </div>
+                        <h4>Financial Exclusion</h4>
+                        <p class="text-muted">Smallholder farmers lack verifiable identities and credit histories, locking them out of formal financing.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="value-card p-4 text-center h-100">
+                        <div class="bg-primary bg-opacity-10 p-3 rounded-circle d-inline-flex mb-4">
+                            <i class="bi bi-graph-down text-primary fs-2"></i>
+                        </div>
+                        <h4>Market Inefficiencies</h4>
+                        <p class="text-muted">Disconnected value chains where farmers receive a small fraction of the final consumer price.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-10 mx-auto">
+                    <div class="bg-white p-4 rounded shadow-sm">
+                        <p class="mb-0 fst-italic text-center">"Our current system is fragmented. The average Nigerian farmer navigates a complex web of disconnected services. This leads to three major gaps: a <strong>trust gap</strong> with institutions, an <strong>efficiency gap</strong> in service delivery, and a <strong>profitability gap</strong> for the farmer themselves."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution" class="section-padding">
+        <div class="container">
+            <div class="row justify-content-center section-title">
+                <div class="col-lg-8 text-center">
+                    <span class="badge bg-success bg-opacity-10 text-success mb-3">Our Approach</span>
+                    <h2 class="mb-3">Our Solution: The eFarmerID Platform</h2>
+                    <p class="lead text-muted">A Unified Digital Infrastructure for Agriculture</p>
+                </div>
+            </div>
+            
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="p-4">
+                        <h3 class="mb-4">A Centralized Digital Identity Ecosystem</h3>
+                        <p class="mb-4">eFarmerID provides a <strong>verified digital identity</strong> that serves as a single point of access to a suite of agricultural and financial services, creating a cohesive and efficient ecosystem.</p>
+                        
+                        <div class="d-flex mb-3">
+                            <div class="bg-success bg-opacity-10 p-2 rounded me-3">
+                                <i class="bi bi-shield-check text-success fs-4"></i>
+                            </div>
+                            <div>
+                                <h5>Secure & Verified</h5>
+                                <p class="mb-0 text-muted">Biometric verification and secure data protocols ensure farmer data is protected.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex mb-3">
+                            <div class="bg-success bg-opacity-10 p-2 rounded me-3">
+                                <i class="bi bi-phone text-success fs-4"></i>
+                            </div>
+                            <div>
+                                <h5>Multi-Channel Access</h5>
+                                <p class="mb-0 text-muted">Available via USSD, mobile app, and web portal to reach farmers at all technology levels.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex">
+                            <div class="bg-success bg-opacity-10 p-2 rounded me-3">
+                                <i class="bi bi-arrow-left-right text-success fs-4"></i>
+                            </div>
+                            <div>
+                                <h5>Seamless Integration</h5>
+                                <p class="mb-0 text-muted">Connects farmers, government, financial institutions, and markets in one platform.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-center">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Digital Ecosystem" class="img-fluid rounded shadow floating-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Proposition Section -->
+    <section id="value" class="section-padding bg-light">
+        <div class="container">
+            <div class="row justify-content-center section-title">
+                <div class="col-lg-10 text-center">
+                    <span class="badge bg-success bg-opacity-10 text-success mb-3">Multi-Stakeholder Benefits</span>
+                    <h2 class="mb-3">The Value Proposition</h2>
+                    <p class="lead text-muted">Creating Tangible Value for Every Stakeholder</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="value-card p-4 h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary bg-opacity-10 p-3 rounded me-3">
+                                <i class="bi bi-person-check text-primary fs-2"></i>
+                            </div>
+                            <h4 class="mb-0">For the Farmer</h4>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item px-0 border-0"><i class="bi bi-check-circle-fill text-success me-2"></i> Direct Subsidy Access</li>
+                            <li class="list-group-item px-0 border-0"><i class="bi bi-check-circle-fill text-success me-2"></i> Financial Inclusion</li>
+                            <li class="list-group-item px-0 border-0"><i class="bi bi-check-circle-fill text-success me-2"></i> Market Linkages</li>
+                            <li class="list-group-item px-0 border-0"><i class="bi bi-check-circle-fill text-success me-2"></i> Increased Income</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-card p-4 h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-success bg-opacity-10 p-3 rounded me-3">
+                                <i class="bi bi-building text-success fs-2"></i>
+                            </div>
+                            <h4 class="mb-0">For the Government</h4>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item px-0 border-0"><i class="bi bi-check-circle-fill text-success me-2"></i> Targeted Policy Implementation</li>
+                            <li class="list-group-item px-0 border-0"><i class="bi bi-check-circle-fill text-success me-2"></i> Transparent Subsidy Management</li>
+                            <li class="list-group-item px-0 border-0"><i class="bi bi-check-circle-fill text-success me-2"></i> Data-Driven Decision Making</li>
+                            <li class="list-group-item px-0 border-0"><i class="bi bi-check-circle-fill text-success me-2"></i> Reduced Fiscal Waste</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-card p-4 h-100">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-warning bg-opacity-10 p-3 rounded me-3">
+                                <i class="bi bi-graph-up text-warning fs-2"></i>
+                            </div>
+                            <h4 class="mb-0">For Financial Institutions</h4>
+                        </div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item px-0 border-0"><i class="bi bi-check-circle-fill text-success me-2"></i> De-risked Lending</li>
+                            <li class="list-group-item px-0 border-0"><i class="bi bi-check-circle-fill text-success me-2"></i> Verified Customer Onboarding</li>
+                            <li class="list-group-item px-0 border-0"><i class="bi bi-check-circle-fill text-success me-2"></i> Direct Sourcing & Supply Chain Integrity</li>
+                            <li class="list-group-item px-0 border-0"><i class="bi bi-check-circle-fill text-success me-2"></i> Market Expansion</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-10 mx-auto">
+                    <div class="bg-white p-4 rounded shadow-sm">
+                        <p class="mb-0 fst-italic text-center">"The power of eFarmerID is its ability to deliver distinct, powerful value to all participants. For the farmer, it's about empowerment and income. For the government, it's about transparency and efficacy. For partners, it's about access and scalability."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Four Pillars Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="row justify-content-center section-title">
+                <div class="col-lg-8 text-center">
+                    <span class="badge bg-success bg-opacity-10 text-success mb-3">Farmer-Centric Design</span>
+                    <h2 class="mb-3">Detailed Value for Farmers: The Four Pillars</h2>
+                    <p class="lead text-muted">Building our platform on foundations that address critical challenges</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="pillar-card p-4 h-100">
+                        <div class="text-center mb-4">
+                            <div class="bg-primary bg-opacity-10 p-3 rounded-circle d-inline-flex">
+                                <i class="bi bi-person-badge text-primary fs-1"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-center h4">Pillar 1: Identity & Inclusion</h3>
+                        <p class="text-center text-muted">Official recognition as a professional farmer.</p>
+                        <div class="mt-3">
+                            <h5>Impact:</h5>
+                            <p>Becomes the gateway to all formal services, establishing credibility and visibility within the agricultural ecosystem.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="pillar-card p-4 h-100">
+                        <div class="text-center mb-4">
+                            <div class="bg-success bg-opacity-10 p-3 rounded-circle d-inline-flex">
+                                <i class="bi bi-tags text-success fs-1"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-center h4">Pillar 2: Inputs & Subsidies</h3>
+                        <p class="text-center text-muted">Direct-to-beneficiary transfer of inputs.</p>
+                        <div class="mt-3">
+                            <h5>Impact:</h5>
+                            <p>Eliminates leakage, ensures aid reaches its intended recipient, and increases farming productivity with timely resources.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="pillar-card p-4 h-100">
+                        <div class="text-center mb-4">
+                            <div class="bg-warning bg-opacity-10 p-3 rounded-circle d-inline-flex">
+                                <i class="bi bi-cash-stack text-warning fs-1"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-center h4">Pillar 3: Credit & Insurance</h3>
+                        <p class="text-center text-muted">Access to formal financial products.</p>
+                        <div class="mt-3">
+                            <h5>Impact:</h5>
+                            <p>Enables investment in productivity and provides risk mitigation against climate and market fluctuations.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="pillar-card p-4 h-100">
+                        <div class="text-center mb-4">
+                            <div class="bg-info bg-opacity-10 p-3 rounded-circle d-inline-flex">
+                                <i class="bi bi-shop text-info fs-1"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-center h4">Pillar 4: Markets & Commerce</h3>
+                        <p class="text-center text-muted">Direct connections to off-takers and bulk buyers.</p>
+                        <div class="mt-3">
+                            <h5>Impact:</h5>
+                            <p>Increases profit margins by disintermediating the supply chain and connecting farmers directly to markets.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-10 mx-auto">
+                    <div class="bg-white p-4 rounded shadow-sm">
+                        <p class="mb-0 fst-italic text-center">"Let's delve deeper into the farmer's journey. We have built our platform on four core pillars, each designed to address a critical challenge. It begins with <strong>Identity</strong>, which enables access to <strong>Subsidies</strong> and <strong>Credit</strong>, ultimately leading to more profitable participation in the <strong>Marketplace</strong>."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- Technology Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="row justify-content-center section-title">
+                <div class="col-lg-8 text-center">
+                    <span class="badge bg-success bg-opacity-10 text-success mb-3">Accessibility by Design</span>
+                    <h2 class="mb-3">The Technology: Built for Nigeria</h2>
+                    <p class="lead text-muted">Multi-Channel Accessibility for Maximum Reach</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="value-card p-4 text-center h-100">
+                        <div class="bg-primary bg-opacity-10 p-4 rounded-circle d-inline-flex mb-4">
+                            <i class="bi bi-phone text-primary fs-1"></i>
+                        </div>
+                        <h4>USSD Code (*123#)</h4>
+                        <p class="text-muted">For feature phones, zero internet required. Accessible to all farmers regardless of technology level.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-card p-4 text-center h-100">
+                        <div class="bg-success bg-opacity-10 p-4 rounded-circle d-inline-flex mb-4">
+                            <i class="bi bi-app text-success fs-1"></i>
+                        </div>
+                        <h4>Mobile Application</h4>
+                        <p class="text-muted">For Android users with data connectivity. Full-featured experience with advanced capabilities.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="value-card p-4 text-center h-100">
+                        <div class="bg-warning bg-opacity-10 p-4 rounded-circle d-inline-flex mb-4">
+                            <i class="bi bi-laptop text-warning fs-1"></i>
+                        </div>
+                        <h4>Web Portal</h4>
+                        <p class="text-muted">For cooperative managers and partner organizations. Administrative and analytical tools.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-10 mx-auto">
+                    <div class="bg-white p-4 rounded shadow-sm">
+                        <p class="mb-0 fst-italic text-center">"To achieve this scale, we built for inclusivity. Our platform is accessible via the technology farmers already have—from the simplest feature phone using USSD to smartphones with our dedicated app. This ensures no farmer is left behind, while maintaining the highest standards of security with biometric verification and secure data protocols."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="row justify-content-center section-title">
+                <div class="col-lg-8 text-center">
+                    <span class="badge bg-success bg-opacity-10 text-success mb-3">Strategic Collaboration</span>
+                    <h2 class="mb-3">Our Strategic Partners</h2>
+                    <p class="lead text-muted">Collaborating for Nationwide Impact</p>
+                </div>
+            </div>
+            
+            <div class="row g-4 justify-content-center align-items-center">
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2 text-center">
+                    <div class="bg-white p-3 rounded shadow-sm">
+                        <span class="fw-bold text-primary">FMARD</span>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2 text-center">
+                    <div class="bg-white p-3 rounded shadow-sm">
+                        <span class="fw-bold text-success">CBN</span>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2 text-center">
+                    <div class="bg-white p-3 rounded shadow-sm">
+                        <span class="fw-bold text-info">BOA</span>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2 text-center">
+                    <div class="bg-white p-3 rounded shadow-sm">
+                        <span class="fw-bold text-warning">FirstBank</span>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2 text-center">
+                    <div class="bg-white p-3 rounded shadow-sm">
+                        <span class="fw-bold text-danger">AFEX</span>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-4 col-md-3 col-lg-2 text-center">
+                    <div class="bg-white p-3 rounded shadow-sm">
+                        <span class="fw-bold text-dark">NAIC</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section id="roadmap" class="section-padding">
+        <div class="container">
+            <div class="row justify-content-center section-title">
+                <div class="col-lg-8 text-center">
+                    <span class="badge bg-success bg-opacity-10 text-success mb-3">Future Vision</span>
+                    <h2 class="mb-3">The Road Ahead: Future Initiatives</h2>
+                    <p class="lead text-muted">Our strategic plan for continued growth and impact</p>
+                </div>
+            </div>
+            
+            <div class="roadmap-timeline">
+                <div class="timeline-container left">
+                    <div class="timeline-content">
+                        <h4>Phase 1 (Now)</h4>
+                        <p>Expand farmer registration to 1 Million. Enhance platform features based on user feedback and increase service offerings.</p>
+                    </div>
+                </div>
+                <div class="timeline-container right">
+                    <div class="timeline-content">
+                        <h4>Phase 2 (Next)</h4>
+                        <p>Integrate with National ID System (NIN) for enhanced verification. Launch advanced data analytics for predictive insights.</p>
+                    </div>
+                </div>
+                <div class="timeline-container left">
+                    <div class="timeline-content">
+                        <h4>Phase 3 (Future)</h4>
+                        <p>Launch bundled insurance products and soil health analytics. Expand to neighboring countries and establish regional partnerships.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-10 mx-auto">
+                    <div class="bg-white p-4 rounded shadow-sm">
+                        <p class="mb-0 fst-italic text-center">"Our journey has just begun. Our roadmap focuses on deeper integration, expanded service offerings like micro-insurance, and leveraging our data to provide predictive insights for farmers, moving from support to true empowerment."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta" class="cta-section section-padding position-relative">
+        <div class="container position-relative">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center">
+                    <h2 class="text-white mb-4">Join Us in Cultivating Nigeria's Digital Agricultural Future</h2>
+                    <p class="lead text-white mb-5">Be part of the movement transforming agriculture through technology and innovation</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="#" class="btn btn-light btn-lg px-5 py-3">
+                            <i class="bi bi-person-plus-fill me-2 text-success"></i> Register as Farmer
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-lg px-5 py-3">
+                            <i class="bi bi-building me-2"></i> Partner With Us
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-lg px-5 py-3">
+                            <i class="bi bi-info-circle me-2"></i> Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="text-white mb-4">
+                        <i class="bi bi-tree-fill text-success me-2"></i>eFarmerID
+                    </h3>
+                    <p>Nigeria's official digital identity system for farmers, connecting them to agricultural services, subsidies, and financial inclusion.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="text-white"><i class="bi bi-facebook fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-twitter fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-instagram fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-whatsapp fs-5"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="text-white mb-4">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Home</a></li>
+                        <li class="mb-2"><a href="#challenge" class="text-white-50 text-decoration-none">Challenge</a></li>
+                        <li class="mb-2"><a href="#solution" class="text-white-50 text-decoration-none">Solution</a></li>
+                        <li class="mb-2"><a href="#value" class="text-white-50 text-decoration-none">Value</a></li>
+                        <li class="mb-2"><a href="#impact" class="text-white-50 text-decoration-none">Impact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="text-white mb-4">Services</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Farmer ID</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Subsidies</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Loans</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Marketplace</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none">Insurance</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5 class="text-white mb-4">Contact Us</h5>
+                    <ul class="list-unstyled text-white-50">
+                        <li class="mb-3"><i class="bi bi-geo-alt-fill text-success me-2"></i> 22 Glover road ikoyi , lagos, Nigeria</li>
+                        <li class="mb-3"><i class="bi bi-telephone-fill text-success me-2"></i> +234 8037018038</li>
+                        <li class="mb-3"><i class="bi bi-envelope-fill text-success me-2"></i> efarmerid@gmail.com</li>
+                        <li><i class="bi bi-clock-fill text-success me-2"></i> Mon-Fri: 8am - 5pm</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="small mb-0">© 2025 eFarmerID. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="small mb-0">
+                        <a href="#" class="text-white-50 text-decoration-none">Privacy Policy</a> | 
+                        <a href="#" class="text-white-50 text-decoration-none">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Animate elements when they come into view
+        const animateOnScroll = function() {
+            const elements = document.querySelectorAll('.value-card, .pillar-card, .kpi-card, .timeline-content');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementPosition < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        };
+        
+        // Set initial state for animation
+        document.querySelectorAll('.value-card, .pillar-card, .kpi-card, .timeline-content').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'all 0.6s ease';
+        });
+        
+        // Run on load and scroll
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+    </script>
+</body>
+</html>
